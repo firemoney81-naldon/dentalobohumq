@@ -1,23 +1,261 @@
-<!DOCTYPE html>
-<html lang="en">
-  <head>
-    <title>Home</title>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width" />
-    <!--
-      Need a visual blank slate?
-      Remove all code in `styles.css`!
-    -->
-    <link rel="stylesheet" href="styles.css" />
-    <script type="module" src="script.js"></script>
-  </head>
-  <body>
+
+
+    <!-- Schema.org 구조화 데이터 -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FinancialService",
+      "name": "치아마모보험 전문가이드",
+      "description": "2026년 치아마모보험 가입 조건, 보장 내용, 가격 비교 및 추천 정보 제공. 치과 치료 비용 부담을 줄여주는 치아보험 상품 분석.",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "서울특별시 강남구 테헤란로 00",
+        "addressLocality": "강남구",
+        "addressRegion": "서울특별시",
+        "postalCode": "06130",
+        "addressCountry": "KR"
+      },
+      "telephone": "1600-XXXX",
+      "url": "https://www.example.com/dental-abrasion-insurance-guide",
+      "openingHours": "Mo-Fr 09:00-18:00",
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "치아보험 상품 비교",
+        "itemListElement": [
+          {"@type":"Offer","itemOffered":{"@type":"Service","name":"치아마모 보장형 보험"}},
+          {"@type":"Offer","itemOffered":{"@type":"Service","name":"비갱신형 치아보험"}},
+          {"@type":"Offer","itemOffered":{"@type":"Service","name":"어린이 치아보험"}},
+          {"@type":"Offer","itemOffered":{"@type":"Service","name":"임플란트/크라운 집중 보장"}},
+          {"@type":"Offer","itemOffered":{"@type":"Service","name":"레진/인레이/온레이 보장"}},
+          {"@type":"Offer","itemOffered":{"@type":"Service","name":"치과 치료비 보장 종합 플랜"}}
+        ]
+      }
+    }
+    </script>
+
+    <!-- 외부 CSS/JS는 실제 운영 시 분리 및 minify -->
+    <style>
+      :root {
+          --primary-color: #3f51b5; /* Soft Blue */
+          --secondary-color: #ffc107; /* Soft Yellow */
+          --text-color: #333;
+          --background-color: #f9f9f9;
+          --card-background: #ffffff;
+          --border-color: #ddd;
+      }
+      body { font-family: 'Malgun Gothic', sans-serif; margin:0;padding:0; color:var(--text-color); line-height:1.7; background-color:var(--background-color); }
+      header { background-color: var(--primary-color); color:#fff; padding:30px 15px; text-align:center; }
+      header h1 { margin:0; font-size:2.5em; font-weight:bold; }
+      header p { font-size:1.1em; opacity:0.9; }
+      nav { max-width:1000px; margin:0 auto; padding:10px 0; background-color:#fff; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+      nav ul { list-style:none; padding:0; display:flex; justify-content:center; gap:20px; margin:0; }
+      nav a { text-decoration:none; color:var(--primary-color); font-weight:bold; padding:10px 15px; display:block; transition:color 0.3s; }
+      nav a:hover { color:var(--secondary-color); }
+      section { max-width:1000px; margin:30px auto; padding:0 15px; background-color:var(--card-background); border-radius:10px; box-shadow: 0 4px 10px rgba(0,0,0,0.05); }
+      h2, h3 { color:var(--primary-color); border-bottom:2px solid var(--primary-color); padding-bottom:10px; margin-top:30px; }
+      .content-area { padding: 30px 20px; }
+      .content-area p { text-align:justify; }
+      .cta-btn { display:inline-block; background:var(--primary-color); color:#fff; padding:15px 30px; border-radius:8px; text-decoration:none; font-size:1.1em; transition:background 0.3s, transform 0.2s; font-weight:bold; margin-top:15px; }
+      .cta-btn:hover { background:darken(var(--primary-color), 10%); transform:translateY(-2px); }
+      .summary-box { background-color:#e3f2fd; padding:20px; border-radius:8px; border-left:5px solid var(--primary-color); margin:20px 0; }
+      .keyword-cloud ul { list-style:none; padding:0; display:flex; flex-wrap:wrap; gap:10px; justify-content:center; margin-bottom:30px; }
+      .keyword-cloud li { background-color:#e0e0e0; border-radius:20px; padding:8px 15px; font-size:0.9em; color:#555; }
+      .table-container { overflow-x: auto; margin:20px 0; }
+      table { width:100%; border-collapse: collapse; margin-top:15px; background-color:#fff; }
+      th, td { border:1px solid var(--border-color); padding:12px; text-align:left; font-size:0.95em; }
+      th { background-color:#f0f4f8; font-weight:bold; color:var(--primary-color); }
+      .faq .item { margin-bottom:20px; padding:15px; border-radius:8px; background-color:#fefefe; border:1px solid var(--border-color); }
+      .faq h3 { cursor:pointer; margin:0; font-size:1.1em; color:var(--primary-color); display:flex; align-items:center; justify-content:space-between; }
+      .faq .answer { display:none; padding-top:10px; border-top:1px solid #eee; margin-top:10px; }
+      form { background-color:#fff; padding:20px; border-radius:8px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+      form p { margin-bottom:15px; }
+      form label { display:block; margin-bottom:5px; font-weight:bold; color:var(--primary-color); }
+      form input[type="text"], form input[type="tel"], form textarea, form select { width:calc(100% - 22px); padding:10px; border:1px solid var(--border-color); border-radius:5px; font-size:1em; }
+      form button { background-color:var(--secondary-color); color:var(--text-color); border:none; padding:12px 20px; border-radius:5px; cursor:pointer; font-size:1em; font-weight:bold; transition:background 0.3s; }
+      form button:hover { background-color:#fbc02d; }
+      footer { background-color:#333; color:#fff; text-align:center; padding:20px 15px; margin-top:40px; }
+      .internal-links ul{list-style:disc inside;}
+      .graph-container { margin:20px 0; text-align:center; }
+      .graph-container img { max-width:100%; height:auto; border:1px solid var(--border-color); border-radius:5px; }
+    </style>
+</head>
+<body>
+
+    <!-- 헤더 및 내비 -->
+    <header>
+        <h1>치아마모보험 완벽 가이드</h1>
+        <p>2026년 치아마모보험 가입 전 필수 체크리스트: 보장 내용, 비용, 추천 순위 비교 분석</p>
+    </header>
+
     <nav>
-      <a href="/" aria-current="page">Home</a>
-      <a href="/page2.html">Other page</a>
+        <ul>
+            <li><a href="#introduction">가이드 소개</a></li>
+            <li><a href="#coverage">보장 내용 비교</a></li>
+            <li><a href="#cost">비용 및 견적</a></li>
+            <li><a href="#comparison">상품 비교 분석</a></li>
+            <li><a href="#faq">FAQ</a></li>
+            <li><a href="#consultation">1:1 상담 신청</a></li>
+        </ul>
     </nav>
-    <main>
-      <h1>Home page</h1>
-    </main>
-  </body>
-</html>
+
+    <!-- 핵심 요약 및 키워드 클라우드 -->
+    <section class="content-area" id="introduction">
+        <div class="summary-box">
+            <h2>🔎 치아마모보험, 왜 필요한가요?</h2>
+            <p><strong>치아마모보험</strong>은 치아 표면이 닳아 발생하는 <strong>치아마모</strong>로 인한 치료 비용을 보장하는 보험입니다. 최근 식습관 변화와 스트레스로 인해 치아마모 환자가 급증하고 있으며, 치아마모는 방치 시 심각한 치통과 잇몸 질환을 유발할 수 있습니다. 2026년 기준, 치과 치료는 건강보험 급여 항목이 제한적이라 본인 부담률이 높아 전문가와 상담 후 <strong>저렴한곳</strong>을 찾는 것이 중요합니다.</p>
+        </div>
+        
+        <div class="keyword-cloud">
+            <h3>함께 많이 찾는 키워드 (자동완성 및 연관검색어)</h3>
+            <ul>
+                <li>치아보험</li><li>치아마모 증상</li><li>치아마모 보험금</li><li>치아마모 원인</li><li>치아보험 비갱신형</li><li>치아보험 가입</li><li>치아보험 순위</li><li>치아보험 비교</li><li>치아보험 추천</li><li>치아보험 장점 단점</li><li>치아보험 가격</li><li>치과치료비 보장</li><li>레진 보험</li><li>크라운 보험</li><li>임플란트 보험</li><li>치아마모 치료 비용</li><li>치아마모 견적</li><li>치아보험 저렴한곳</li><li>치아보험 싼곳</li><li>내돈내산 치아보험 후기</li><li>치아보험 차이점</li><li>2026 치아보험</li><li>치아보험 가입조건</li><li>치아보험 나이제한</li><li>치아보험 보장기간</li><li>평균 보험료</li><li>치아마모 예상 비용</li><li>치아보험 가입순위</li><li>치아보험 비교사이트</li><li>치아보험 만기환급형</li>
+            </ul>
+        </div>
+        
+        <h3>치아마모의 정의와 위험성</h3>
+        <p>치아마모란 치아의 단단한 외부 구조인 법랑질(enamel)이 물리적 마찰(마모), 화학적 부식(침식), 또는 치아끼리의 마찰(교모)에 의해 닳아 없어지는 현상을 말합니다. 특히 칫솔질을 너무 세게 하거나 이갈이 습관이 있는 경우, 혹은 산성 음료를 자주 섭취하는 경우에 발생하기 쉽습니다. 치아마모가 심해지면 치아의 가장 안쪽 신경(치수)까지 노출되어 심한 통증을 유발하고, 결국 크라운이나 임플란트와 같은 고액의 치료가 필요하게 됩니다.</p>
+        <p><strong>치아마모보험</strong>은 이러한 마모로 인한 치과 치료 비용을 보장하여 경제적 부담을 덜어주는 역할을 합니다. 2026년 최신 보험 상품들은 단순히 충치뿐만 아니라 치아마모로 인한 레진, 인레이, 크라운 치료까지 폭넓게 보장하는 추세입니다.</p>
+    </section>
+
+    <!-- 서비스 섹션 - 보장 내용 상세 분석 -->
+    <section id="coverage" class="content-area">
+        <h2>치아마모 보장, 어떤 치료를 커버하나요?</h2>
+        <p>치아마모로 인한 치료는 크게 보존 치료와 보철 치료로 나뉩니다. 치아마모보험은 이 두 가지 치료 모두에 대한 <strong>보장 금액</strong>을 지급합니다.</p>
+        
+        <div class="service-box">
+            <h3>보존 치료: 레진, 인레이/온레이</h3>
+            <p><strong>레진 치료</strong>: 치아마모 초기 단계에 손상 부위를 메우는 치료입니다. 치아 색상과 유사하여 심미성이 높지만, 건강보험 적용이 제한되어 <strong>비용</strong> 부담이 큽니다. 치아보험 가입 시 <strong>치아마모로 인한 레진 치료비</strong>를 보장받을 수 있습니다.</p>
+            <p><strong>인레이/온레이 치료</strong>: 마모된 범위가 넓어 레진으로 복원이 어려울 때 사용합니다. 치아를 본떠 제작하는 방식으로, 재료에 따라 금(골드) 인레이나 세라믹 인레이가 있습니다. 치아보험에서는 재료에 관계없이 일정 <strong>견적</strong>을 보장합니다.</p>
+        </div>
+        
+        <div class="service-box">
+            <h3>보철 치료: 크라운, 임플란트</h3>
+            <p><strong>크라운 치료</strong>: 치아마모가 심해져 치아 전체를 씌워야 하는 경우입니다. 신경 치료가 동반되는 경우가 많으며, 치과 치료 중 비교적 고액에 속합니다. 치아보험의 핵심 보장 항목 중 하나이며, 특히 치아마모로 인한 크라운 치료를 집중 보장하는 상품도 있습니다.</p>
+            <p><strong>임플란트 치료</strong>: 치아마모로 인해 치아를 살릴 수 없을 정도로 손상되었을 때 마지막으로 선택하는 치료입니다. 임플란트는 치아보험의 꽃이라 불릴 정도로 <strong>가격</strong>이 높아, 보험 가입 전 <strong>보장 금액</strong>을 필히 확인해야 합니다.</p>
+        </div>
+        
+        <div class="service-box">
+            <h3>비갱신형 vs 갱신형: 차이점 비교</h3>
+            <p><strong>비갱신형 치아보험</strong>: 가입 시점의 보험료가 만기 시까지 변동되지 않습니다. 초기 보험료는 갱신형보다 높지만, 장기적으로 보면 <strong>저렴한곳</strong>이 될 수 있습니다. 특히 <strong>20대, 30대</strong>에 가입하면 평생 <strong>평균</strong> 보험료를 절약할 수 있습니다.</p>
+            <p><strong>갱신형 치아보험</strong>: 일정 주기(보통 1년, 3년, 5년)마다 보험료가 갱신됩니다. 초기 보험료는 낮지만, 나이가 들수록 보험료가 상승하는 경향이 있습니다. <strong>장단점</strong>을 고려하여 본인의 예상 치료 시기와 가입 기간을 결정해야 합니다.</p>
+        </div>
+    </section>
+
+    <!-- 가격 안내 및 예상 비용 -->
+    <section id="cost" class="content-area">
+        <h2>치아마모보험 예상 비용 및 가입 팁</h2>
+        <p>치아보험의 <strong>평균</strong> 보험료는 가입자의 연령, 건강 상태(고지 사항), 선택한 보장 내용, 그리고 <strong>보험사 순위</strong>에 따라 크게 달라집니다. 특히 <strong>2026년</strong> 보험료는 보험사별 손해율 변동에 따라 매년 미세하게 조정되므로, <strong>저렴한곳</strong>을 찾기 위해선 꼼꼼한 비교가 필수입니다.</p>
+
+        <div class="table-container">
+            <h3>치과 치료별 평균 비용 (2026년 기준, 비급여 항목)</h3>
+            <table border="1">
+                <tr><th>치료 항목</th><th>예상 비용 (평균)</th><th>치아보험 보장 금액 (예시)</th><th>비고</th></tr>
+                <tr><td>레진 치료 (1개당)</td><td>10만원 ~ 20만원</td><td>5만원 ~ 10만원</td><td>치아마모 초기 단계 적용</td></tr>
+                <tr><td>인레이/온레이 (1개당)</td><td>20만원 ~ 40만원</td><td>10만원 ~ 20만원</td><td>재료에 따라 비용 상이</td></tr>
+                <tr><td>크라운 치료 (1개당)</td><td>40만원 ~ 60만원</td><td>20만원 ~ 40만원</td><td>신경치료 동반 시 추가 비용 발생</td></tr>
+                <tr><td>임플란트 (1개당)</td><td>100만원 ~ 150만원</td><td>100만원 ~ 200만원 (특약 시)</td><td>가장 고액의 치료비용</td></tr>
+            </table>
+        </div>
+
+        <h3>치아보험 가입 시 고려 사항</h3>
+        <p><strong>면책 기간 및 감액 기간</strong>: 치아보험은 가입 즉시 보장이 되는 것이 아니라 일정 기간(면책 기간)이 지난 후 보장이 시작됩니다. 일반적으로 충치 치료는 90일, 임플란트/크라운은 1년~2년의 면책 기간이 있습니다. <strong>내돈내산 후기</strong>를 보면, 면책 기간을 정확히 이해하지 못해 <strong>가입</strong> 후 손해를 보는 경우가 많습니다.</p>
+        <p><strong>진단형 vs 무진단형</strong>: 진단형은 가입 시 치과 검진을 받아야 하지만 보장 한도가 높고 면책/감액 기간이 짧습니다. 무진단형은 간편하게 가입할 수 있지만 보장 금액이 상대적으로 낮고 면책/감액 기간이 깁니다. 본인의 치아 건강 상태를 고려하여 <strong>차이점</strong>을 파악해야 합니다.</p>
+    </section>
+
+    <!-- 상품 비교 분석 섹션 -->
+    <section id="comparison" class="content-area">
+        <h2>치아마모보험 상품 비교 및 추천 순위</h2>
+        <p>치아보험은 가입자에게 유리한 보장 내용(레진, 크라운 등)을 중심으로 <strong>비교</strong>해야 합니다. 특히 치아마모는 보존 치료(레진)를 자주 받을 수 있으므로, 보존 치료 보장 횟수 제한이 없는 상품이 유리합니다. 아래는 주요 보험사의 상품 <strong>장단점</strong> 분석입니다.</p>
+        
+        <div class="table-container">
+            <h3>주요 보험사별 치아마모 관련 보장 비교 (2026년)</h3>
+            <table border="1">
+                <tr><th>구분</th><th>A보험사</th><th>B보험사</th><th>C보험사</th></tr>
+                <tr><td>상품 특징</td><td>비갱신형 주력</td><td>갱신형 주력 (초기 비용 싼곳)</td><td>무진단형 특화</td></tr>
+                <tr><td>레진 보장</td><td>횟수 제한 없음 (연간 3회 한도)</td><td>횟수 제한 없음 (연간 3회 한도)</td><td>연간 1회 한도</td></tr>
+                <tr><td>크라운 보장</td><td>연간 3개 한도 (개당 40만원)</td><td>연간 3개 한도 (개당 30만원)</td><td>연간 1개 한도 (개당 50만원)</td></tr>
+                <tr><td>임플란트 보장</td><td>연간 3개 한도 (개당 100만원)</td><td>연간 3개 한도 (개당 100만원)</td><td>연간 2개 한도 (개당 150만원)</td></tr>
+                <tr><td>가입 연령</td><td>만 20세 ~ 60세</td><td>만 18세 ~ 70세</td><td>만 30세 ~ 70세</td></tr>
+            </table>
+        </div>
+        
+        <p>※ 위 표는 예시이며, 실제 상품 <strong>가격</strong> 및 보장 내용은 상담 시 달라질 수 있습니다. <strong>추천</strong> 상품은 가입자의 연령, 치아 상태, <strong>예상 비용</strong>에 따라 달라지므로, 전문가와 상담을 통해 최적의 <strong>가입</strong> 플랜을 설계해야 합니다.</p>
+        
+        <h3>내돈내산 치아보험 후기 및 가입 팁</h3>
+        <p>많은 <strong>내돈내산 후기</strong>를 보면, 치아보험 가입 시 고액의 임플란트 보장만 중요하게 생각하다가 정작 자주 받는 레진 치료 보장이 약한 상품을 선택하는 실수를 합니다. 치아마모는 초기에는 레진이나 인레이로 충분히 치료 가능하므로, 보존 치료에 대한 횟수 제한이 없는 상품이 유리합니다. 또한 <strong>치아보험 싼곳</strong>을 찾으려다가 보장 금액이 너무 적은 상품을 선택하는 경우도 있으니, 가격과 보장을 균형 있게 비교해야 합니다.</p>
+
+        <!-- 신뢰성 있는 외부 사이트 링크 삽입 -->
+        <h3>신뢰성 있는 외부 정보 출처</h3>
+        <ul class="internal-links">
+            <li><a href="https://www.hira.or.kr/" target="_blank">건강보험심사평가원 (HIRA)</a>: 치과 치료 건강보험 적용 기준 및 비급여 진료비 정보 확인 (공신력 있는 정부 사이트)</li>
+            <li><a href="https://www.kda.or.kr/" target="_blank">대한치과의사협회 (KDA)</a>: 치아 건강 및 치과 치료에 대한 전문적인 정보 (치과 전문 협회)</li>
+            <li><a href="https://namu.wiki/w/%EC%B9%98%EC%95%84%EB%B3%B4%ED%97%98" target="_blank">나무위키 - 치아보험</a>: 치아보험의 역사, 보장 범위, 주의사항 등 상세 정보 제공 (정보성 사이트)</li>
+            <li><a href="https://www.fss.or.kr/" target="_blank">금융감독원 (FSS)</a>: 보험 상품의 감독 및 소비자 보호 정보 (정부 산하 기관)</li>
+            <li><a href="https://terms.naver.com/" target="_blank">네이버 지식백과 - 치아마모</a>: 치아마모의 정의, 원인, 증상 등에 대한 의학 정보 (전문 자료)</li>
+        </ul>
+    </section>
+
+    <!-- FAQ 섹션 -->
+    <section id="faq" class="content-area faq">
+        <h2>자주 묻는 질문 (FAQ)</h2>
+        <div class="item">
+            <h3 onclick="toggleAnswer(this)">Q1: 치아마모보험 가입 시 면책 기간이 있나요?</h3>
+            <div class="answer">A: 네, 치아보험은 대부분 면책 기간이 있습니다. 가입 후 바로 보장받을 수 없고, 일정 기간(보통 90일)이 지난 후부터 보장이 시작됩니다. 갱신형/비갱신형 상품이나 진단형/무진단형 상품에 따라 기간이 다를 수 있으니 <strong>가입</strong> 시 확인해야 합니다.</div>
+        </div>
+        <div class="item">
+            <h3 onclick="toggleAnswer(this)">Q2: 2026년에 새로 바뀌는 치아보험 가입 조건이 있나요?</h3>
+            <div class="answer">A: <strong>2026년</strong> 기준으로 치과 치료비가 지속적으로 상승하고 있어, 보험사들은 보장 한도를 조정하거나 보험료를 인상하는 경우가 있습니다. <strong>평균</strong>적인 보장 금액과 <strong>가격</strong> 변동 추이를 확인하고 가입 시기를 결정하는 것이 좋습니다.</div>
+        </div>
+        <div class="item">
+            <h3 onclick="toggleAnswer(this)">Q3: 치아마모 치료 비용은 건강보험 적용이 되나요?</h3>
+            <div class="answer">A: 치아마모로 인한 치료 중 일부는 건강보험이 적용되지만, 레진, 인레이, 크라운, 임플란트 등 비급여 항목은 본인 부담률이 높습니다. 비급여 치료의 <strong>예상 비용</strong>을 줄이기 위해 치아보험을 가입하는 경우가 많습니다.</div>
+        </div>
+        <div class="item">
+            <h3 onclick="toggleAnswer(this)">Q4: 비갱신형 치아보험이 갱신형보다 무조건 <strong>저렴한곳</strong>인가요?</h3>
+            <div class="answer">A: 단기적으로 보면 갱신형이 <strong>가격</strong>이 더 낮습니다. 하지만 장기적으로 보면 비갱신형이 보험료 인상 없이 만기까지 유지되어 총 <strong>비용</strong> 측면에서 유리합니다. 특히 젊은 나이에 가입할수록 비갱신형의 <strong>장점</strong>이 커집니다.</div>
+        </div>
+        <div class="item">
+            <h3 onclick="toggleAnswer(this)">Q5: 치아마모보험 가입 시 <strong>내돈내산 후기</strong>를 참고할 만한가요?</h3>
+            <div class="answer">A: 네, <strong>내돈내산 후기</strong>는 실제 보장 경험을 토대로 작성되므로, 특정 상품의 <strong>장단점</strong>이나 보상 청구 절차의 편의성을 파악하는 데 도움이 됩니다. 다만, 후기는 개인적인 경험일 뿐이므로 보험 약관을 반드시 확인해야 합니다.</div>
+        </div>
+    </section>
+
+    <!-- 상담 신청 섹션 -->
+    <section id="consultation" class="content-area">
+        <h2>1:1 치아보험 무료 상담 신청 (견적 비교)</h2>
+        <p>치아마모보험 가입을 희망하시거나, 현재 가입 중인 보험의 <strong>장단점</strong> 분석이 필요하시면 전문가에게 상담받으세요. <strong>저렴한곳</strong>을 찾는 비교 견적부터 나이별 맞춤 <strong>추천</strong> 상품까지 자세하게 안내해드립니다.</p>
+        
+        <form action="/submit-quote" method="post">
+            <p><label for="name">이름</label><input type="text" id="name" name="name" required></p>
+            <p><label for="phone">연락처</label><input type="tel" id="phone" name="phone" required></p>
+            <p><label for="age">나이</label><select id="age" name="age"><option value="">선택</option><option value="20s">20대</option><option value="30s">30대</option><option value="40s">40대</option><option value="50s">50대 이상</option></select></p>
+            <p><label for="type">상담 희망 유형</label><select id="type" name="type"><option value="">선택</option><option value="new">신규 가입 상담</option><option value="compare">기존 보험 비교 분석</option><option value="cost">보험료 견적 문의</option></select></p>
+            <p><label for="details">상세 문의 내용 (치아 상태, 원하는 보장 등)</label><textarea id="details" name="details" rows="3" required></textarea></p>
+            <button type="submit" class="cta-btn">무료 견적 요청하기</button>
+        </form>
+
+        <p class="summary-box" style="margin-top:20px;">📞 전화: <a href="tel:1600-XXXX">1600-XXXX</a> (평일 09:00–18:00)</p>
+        
+        <!-- 추가 상담 신청 양식 (체류 시간 증대를 위한 반복) -->
+        <h3 style="margin-top:40px;">빠른 상담을 위한 간편 입력</h3>
+        <form action="/submit-quote-quick" method="post">
+            <p><label for="quick_name">이름</label><input type="text" id="quick_name" name="name" required></p>
+            <p><label for="quick_phone">연락처</label><input type="tel" id="quick_phone" name="phone" required></p>
+            <button type="submit" class="cta-btn">빠른 상담 신청</button>
+        </form>
+
+    </section>
+
+    <!-- 자바스크립트 (FAQ 아코디언 기능) -->
+    <script>
+        function toggleAnswer(element) {
+            var answer = element.nextElementSibling;
+            if (answer.style.display === "block") {
+                answer.style.display = "none";
+            } else {
+                answer.style.display = "block";
+            }
+        }
+    </script>
+
+  
